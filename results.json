@@ -1,0 +1,128 @@
+{
+  "schema_version": 2,
+  "source_type": "reported_experiment_results",
+  "metrics_unit": "percent",
+  "difference_unit": "percentage_points",
+  "aggregation": "one reported result per configuration; not a mean across training runs",
+  "datasets": [
+    {
+      "dataset": "AI-TOD-V2",
+      "split": "trainval -> test",
+      "epochs": 24,
+      "evaluator": {
+        "toolkit": "cocoapi-aitod",
+        "max_detections_per_image": 1500
+      },
+      "runs": [
+        {
+          "method_variant": "baseline",
+          "module_config": "configs/baseline.py",
+          "metrics_percent": {
+            "AP": 29.2328,
+            "AP50": 64.9573,
+            "AP75": 22.5241,
+            "AP_verytiny": 15.6701,
+            "AP_tiny": 29.5894,
+            "AP_small": 36.4798,
+            "AP_medium": 46.6243,
+            "AR1500": 45.2475,
+            "AR_verytiny": 25.2169
+          }
+        },
+        {
+          "method_variant": "aux_only",
+          "module_config": "configs/aux_only.py",
+          "metrics_percent": {
+            "AP": 29.7106,
+            "AP50": 65.2355,
+            "AP75": 22.8469,
+            "AP_verytiny": 15.8521,
+            "AP_tiny": 29.8803,
+            "AP_small": 36.5378,
+            "AP_medium": 46.6802,
+            "AR1500": 45.5951,
+            "AR_verytiny": 25.3125
+          }
+        },
+        {
+          "method_variant": "aux_lqs",
+          "module_config": "configs/aux_lqs.py",
+          "metrics_percent": {
+            "AP": 30.1152,
+            "AP50": 65.6582,
+            "AP75": 23.0238,
+            "AP_verytiny": 15.9035,
+            "AP_tiny": 30.1543,
+            "AP_small": 36.5359,
+            "AP_medium": 46.7205,
+            "AR1500": 45.9128,
+            "AR_verytiny": 26.2851
+          }
+        },
+        {
+          "method_variant": "full",
+          "module_config": "configs/full.py",
+          "metrics_percent": {
+            "AP": 30.3105,
+            "AP50": 65.8566,
+            "AP75": 23.1581,
+            "AP_verytiny": 15.9854,
+            "AP_tiny": 30.1621,
+            "AP_small": 36.5566,
+            "AP_medium": 46.7352,
+            "AR1500": 46.1054,
+            "AR_verytiny": 27.9235
+          }
+        }
+      ]
+    },
+    {
+      "dataset": "VisDrone",
+      "split": "train -> validation",
+      "epochs": 24,
+      "evaluator": {
+        "toolkit": "VisDrone2018-DET MATLAB toolkit in Octave",
+        "max_detections_per_image": 500,
+        "class_aggregation": "weighted by number of images containing each class"
+      },
+      "runs": [
+        {
+          "method_variant": "baseline",
+          "module_config": "configs/baseline.py",
+          "metrics_percent": {
+            "AP": 36.8229,
+            "AP50": 62.8905,
+            "AP75": 36.6791
+          }
+        },
+        {
+          "method_variant": "aux_only",
+          "module_config": "configs/aux_only.py",
+          "metrics_percent": {
+            "AP": 37.3209,
+            "AP50": 63.4549,
+            "AP75": 37.4011
+          }
+        },
+        {
+          "method_variant": "aux_lqs",
+          "module_config": "configs/aux_lqs.py",
+          "metrics_percent": {
+            "AP": 37.7684,
+            "AP50": 63.6852,
+            "AP75": 38.1752
+          }
+        },
+        {
+          "method_variant": "full",
+          "module_config": "configs/full.py",
+          "metrics_percent": {
+            "AP": 38.1013,
+            "AP50": 63.8547,
+            "AP75": 38.3524
+          }
+        }
+      ]
+    }
+  ]
+}
